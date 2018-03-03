@@ -7,6 +7,8 @@ CNNs are primarily used for image classification.  The structure of the network 
 LSTM networks are designed process a series of events in order to predict what will come next in the series.  The question for this project is
 are there reliable patterns in price histories that can be used to predict future prices?
 
+My results are included in "Prediction Accuracy Tests.ods"  You can run the tests yourself from PredictionExperiment.py.
+
 For more about CNN see https://en.wikipedia.org/wiki/Convolutional_neural_network 
 For more about LSTM see https://en.wikipedia.org/wiki/Long_short-term_memory
 For more about AlphaGo see https://en.wikipedia.org/wiki/AlphaGo
