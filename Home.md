@@ -6,7 +6,6 @@ Class PricingData Given a stock ticker, this will go out and download historical
 EvaluatePrices.py shows how to use the PricingData class to PlotAnnualPerformance of a stock, DownloadAndGraphStocks for a list of stocks such as the S&P 500, CalculatePriceCorrelation of a list of stocks, OpportunityFinder to identify recent drops or over-bought/over-sold conditions from a list of stocks.
 
 Classes Portfolio and TradingModel are used to test emulations of trading strategies. EvaluateTradeModels.py shows examples of how to the TradingModel class to create and test trading strategies. The models will use actual historical prices from PricingData. You specify the stocks you want to work with, the time frame you want to test against, and the logic you want to use for buying and selling. Example strategies are included for BuyAndHold, Seasonal investing, and two different Trending approaches. The resulting daily value and trade history are dataframes which are graphed and saved to .csv and .png files so you can view the performance details later. ExtendedDurationTest allows you to test the performance of any model over various time frames and durations. CompareModels allows you to compare the performance of any two models over a given time period. I have yet to create a re-enforcement learning module using Deep Q or Policy Gradient. That would be really great but I need to take a break and return to eating and sleeping on a regular basis.
-Module: SeriesPrediction Class StockPredictionNN uses LSTM (Long Short Term Memory) and CNN (Convolutional Neural Network) learning functions to predict future prices. These use Google TensorFlow 1.5.0. The LSTM functions were adapted from Luka Anicin's https://github.com/lucko515/tesla-stocks-prediction. The CNN functions were adapted from https://nicholastsmith.wordpress.com/ currency estimator and use his TFANN class wrapper for the TensorFlow implementation.
 
 Class ForcastModel has been added to forecast the effect of a series of potential actions on a TradingModel. I'm using this to create a "best actions" sequence for supervised machine learning in another project. Given a market state and a sequence of actions (or every possible action) which one produces the best result after X days. This can then be used to train a robotic trainer with supervised learning.
 
@@ -27,13 +26,13 @@ Windows PIP install requirements with:
 pip install numpy pip install pandas 
 pip install matplotlib 
 pip install tensorflow 
-pip install TFANN
+pip install keras
 
 AWS install requirements with: 
 python3 -m pip install numpy --upgrade
 python3 -m pip install pandas --upgrade
 python3 -m pip install tensorflow --upgrade
-python3 -m pip install TFANN --upgrade
+python3 -m pip install keras --upgrade
 
 Note about using an AWS instance: There is no GUI so I've added a switch to enable the Agg non-interactive back-end for matplotlib. Also, it can be difficult to access web sites from within AWS as some sites block hosted IP ranges and python response headers, so I've added a web-proxy option to get around this. We should bear in mind that the reason sites put these blocks in place is to avoid abuse of their services, so please be kind and don't abuse free services.
 
